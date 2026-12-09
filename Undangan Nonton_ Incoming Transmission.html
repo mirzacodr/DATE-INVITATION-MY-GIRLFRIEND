@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Incoming Transmission: Movie Date</title>
+<meta name="claude:search" content="Halaman undangan nonton bioskop bertema film superhero Avengers: Doomsday. Ada animasi pembuka transmisi masuk, detail waktu dan lokasi, pilihan camilan, dan tombol Accept Mission yang memunculkan konfeti hijau. Tampilan gelap dengan aksen hijau zamrud, mirip layar misi rahasia.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050908; --panel:#0a1411; --line:#2b3a35; --text:#dbe3df; --muted:#8a9a94;
+  --green:#2bff9c; --green-d:#0f9d62; --silver:#c4cdc9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#050908;--panel:#0a1411;--text:#dbe3df}}
+:root[data-theme="dark"]{--bg:#050908;--panel:#0a1411;--text:#dbe3df}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:'Rajdhani',system-ui,sans-serif;font-size:19px;
+  background-image:radial-gradient(ellipse 80% 45% at 50% 18%,rgba(15,157,98,.38),transparent 70%),radial-gradient(ellipse 60% 30% at 50% 100%,rgba(15,157,98,.18),transparent 70%);
+  background-attachment:fixed;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.mono{font-family:'Share Tech Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+main{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:50;background:#020504;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .8s}
+#intro.hide{opacity:0;pointer-events:none}
+#tx{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(22px,6vw,38px);color:var(--green);text-shadow:0 0 18px var(--green-d),0 0 40px var(--green-d);min-height:1.3em;animation:flick 3s infinite}
+#tx::after{content:"_";animation:blink .7s steps(1) infinite}
+#log{font-size:14px;color:var(--muted);min-height:3.6em;line-height:1.8}
+.bar{width:min(320px,80vw);height:4px;background:#12201b;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);box-shadow:0 0 12px var(--green);transition:width 3.2s linear}
+#skip{background:none;border:1px solid var(--line);color:var(--muted);padding:12px 20px;min-height:44px;cursor:pointer;font-size:13px}
+#skip:hover{color:var(--green);border-color:var(--green)}
+@keyframes blink{50%{opacity:0}}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.6}96%{opacity:1}98%{opacity:.7}}
+
+/* Hero */
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--green);margin-bottom:56px}
+h1{margin:0;text-align:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(46px,14vw,88px);line-height:.95;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff 0%,#c4cdc9 38%,#5d6a66 52%,#e3eae7 70%,#8c9a95 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(43,255,156,.5))}
+.kicker{text-align:center;font-family:'Orbitron',sans-serif;letter-spacing:.35em;font-size:clamp(12px,3.4vw,17px);color:var(--silver);margin-bottom:14px;text-shadow:0 0 12px rgba(43,255,156,.6)}
+.sub{margin:22px 0 0;text-align:center;font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(14px,4vw,22px);letter-spacing:.25em;color:#9dffd0;text-shadow:0 0 14px var(--green-d),0 0 30px var(--green-d)}
+.lead{text-align:center;color:var(--muted);margin:34px auto 0;max-width:460px}
+
+/* Panels */
+section{margin-top:40px;background:linear-gradient(180deg,rgba(10,26,20,.9),rgba(4,10,8,.95));border:1px solid var(--silver);box-shadow:0 0 28px rgba(43,255,156,.18);padding:24px}
+h2{margin:0 0 18px;font-size:13px;color:var(--green);font-weight:400;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:14px 12px;align-items:baseline}
+dt{font-size:13px;color:var(--muted)}
+dd{margin:0;font-weight:700;font-size:25px;letter-spacing:.06em;color:#eef3f0}
+
+/* Snacks */
+fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.opt input{position:absolute;opacity:0}
+.opt label{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid var(--line);cursor:pointer;background:rgba(255,255,255,.02);transition:.2s}
+.opt label:hover{border-color:var(--silver)}
+.opt .dot{width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;flex:none}
+.opt b{font-size:22px;letter-spacing:.05em;display:block}
+.opt span.d{font-size:15px;color:var(--muted)}
+.opt input:checked+label{border-color:var(--green);box-shadow:0 0 18px rgba(43,255,156,.35),inset 0 0 18px rgba(43,255,156,.12)}
+.opt input:checked+label .dot{border-color:var(--green);background:radial-gradient(var(--green) 45%,transparent 50%)}
+.opt input:focus-visible+label{outline:2px solid var(--silver);outline-offset:2px}
+
+/* CTA */
+.cta{text-align:center;margin-top:44px}
+#accept{font-family:'Orbitron',sans-serif;font-weight:800;font-size:18px;letter-spacing:.2em;color:#021109;background:linear-gradient(180deg,#7dffc4,#1fe08a);border:0;padding:20px 40px;min-height:60px;cursor:pointer;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:0 0 30px rgba(43,255,156,.6);animation:pulse 2s infinite}
+#accept:hover{filter:brightness(1.1)}
+#accept:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes pulse{50%{filter:drop-shadow(0 0 22px rgba(43,255,156,.9))}}
+#status{margin-top:26px;min-height:70px;font-size:20px;color:var(--green);line-height:1.5}
+#status strong{display:block;font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:.2em;color:#9dffd0;text-shadow:0 0 14px var(--green-d)}
+footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (max-width:480px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px;font-size:23px}}
+@media (prefers-reduced-motion:reduce){#accept,#tx{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="status" aria-live="polite">
+  <div class="mono" style="font-size:12px;color:var(--muted)">Kanal terenkripsi &middot; Latveria Relay</div>
+  <div id="tx"></div>
+  <div id="log" class="mono"></div>
+  <div class="bar"><i id="fill"></i></div>
+  <button id="skip" class="mono" type="button">Lewati</button>
+</div>
+
+<main>
+  <div class="top mono"><span>Berkas Rahasia</span><span>Level: Alpha</span></div>
+  <div class="kicker">OFFICIAL MISSION</div>
+  <h1>MOVIE<br>DATE</h1>
+  <p class="sub">AVENGERS: DOOMSDAY</p>
+  <p class="lead">Agen Fatimah Azzahra, kamu terpilih untuk misi khusus malam ini. Tidak ada yang boleh tahu. Kecuali popcorn.</p>
+
+  <section aria-labelledby="h-brief">
+    <h2 id="h-brief" class="mono">Briefing Misi</h2>
+    <dl>
+      <dt class="mono">Hari</dt><dd>Rabu, 16 Desember</dd>
+      <dt class="mono">Jam</dt><dd>20.00 WIB</dd>
+      <dt class="mono">Lokasi</dt><dd>Central Park CGV</dd>
+      <dt class="mono">Agen</dt><dd>Mirza Daud Raharjo &amp; Fatimah Azzahra</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="h-snack">
+    <fieldset>
+      <legend id="h-snack" class="mono" style="font-size:13px;color:var(--green);padding:0 0 14px;width:100%;border-bottom:1px dashed var(--line);margin-bottom:14px">Logistik: pilih camilan</legend>
+      <div class="opt"><input type="radio" name="snack" id="s1" value="Popcorn Caramel" checked><label for="s1"><span class="dot"></span><span><b>Popcorn Caramel</b><span class="d">Manis, renyah, klasik.</span></span></label></div>
+      <div class="opt"><input type="radio" name="snack" id="s2" value="Nachos"><label for="s2"><span class="dot"></span><span><b>Nachos</b><span class="d">Gurih, penuh saus keju.</span></span></label></div>
+      <div class="opt"><input type="radio" name="snack" id="s3" value="Mix"><label for="s3"><span class="dot"></span><span><b>Mix</b><span class="d">Dua-duanya. Tidak ada yang menghakimi.</span></span></label></div>
+    </fieldset>
+  </section>
+
+  <div class="cta">
+    <button id="accept" type="button">ACCEPT MISSION</button>
+    <div id="status" aria-live="polite"></div>
+  </div>
+  <footer class="mono">Pesan ini akan menghancurkan dirinya sendiri setelah nonton</footer>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = document.getElementById('intro'), tx = document.getElementById('tx'),
+      log = document.getElementById('log'), fill = document.getElementById('fill');
+  var done = false;
+
+  function endIntro(){ if(done) return; done = true; intro.classList.add('hide'); setTimeout(function(){ intro.style.display='none'; }, 900); }
+  document.getElementById('skip').addEventListener('click', endIntro);
+
+  var msg = 'Incoming Transmission...', i = 0;
+  function type(){
+    if(done) return;
+    tx.textContent = msg.slice(0, ++i);
+    if(i < msg.length) setTimeout(type, reduce ? 5 : 70); else lines();
+  }
+  var logs = ['Mendekripsi pesan...', 'Pengirim: Agen Mirza', 'Prioritas: SANGAT TINGGI'], li = 0;
+  function lines(){
+    if(done) return;
+    log.innerHTML += (li ? '<br>' : '') + logs[li++];
+    if(li < logs.length) setTimeout(lines, reduce ? 5 : 650); else setTimeout(endIntro, reduce ? 100 : 900);
+  }
+  setTimeout(function(){ fill.style.width = '100%'; }, 50);
+  type();
+
+  /* Confetti */
+  var cv = document.getElementById('fx'), ctx = cv.getContext('2d'), parts = [], running = false;
+  function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  var colors = ['#2bff9c','#7dffc4','#0f9d62','#b8ffe0','#c4cdc9','#ffffff'];
+  function burst(x, y, n){
+    for(var k=0;k<n;k++){
+      var a = Math.random()*Math.PI*2, s = 5 + Math.random()*13;
+      parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-8,w:5+Math.random()*7,h:3+Math.random()*5,
+        r:Math.random()*6,vr:(Math.random()-.5)*.4,c:colors[(Math.random()*colors.length)|0],life:0});
+    }
+    if(!running){ running = true; requestAnimationFrame(tick); }
+  }
+  function tick(){
+    var d = devicePixelRatio;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts = parts.filter(function(p){ return p.life < 170 && p.y < innerHeight + 40; });
+    parts.forEach(function(p){
+      p.life++; p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x*d, p.y*d); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, 1 - p.life/170);
+      ctx.shadowColor = '#2bff9c'; ctx.shadowBlur = 8*d;
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w*d/2, -p.h*d/2, p.w*d, p.h*d);
+      ctx.restore();
+    });
+    if(parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0,0,cv.width,cv.height); }
+  }
+
+  /* Accept */
+  var btn = document.getElementById('accept'), status = document.getElementById('status');
+  btn.addEventListener('click', function(){
+    var snack = document.querySelector('input[name="snack"]:checked').value;
+    var r = btn.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    if(!reduce){
+      burst(cx, cy, 140);
+      setTimeout(function(){ burst(innerWidth*.2, innerHeight*.35, 70); burst(innerWidth*.8, innerHeight*.35, 70); }, 250);
+    }
+    btn.textContent = 'MISSION ACCEPTED';
+    status.innerHTML = '<strong>MISI DITERIMA</strong>Sampai jumpa Rabu, 16 Desember pukul 20.00 di Central Park CGV. Logistik: ' + snack + '.';
+  });
+})();
+</script>
+</body>
+</html>
